@@ -1,0 +1,42 @@
+<!doctype html><html lang="kaa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video kurslar — Intizamli Trading</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#070605;color:#f5efe0;font:16px/1.6 system-ui,sans-serif}a{color:#e8c36a;text-decoration:none}
+nav,main{max-width:1140px;margin:auto;padding:16px 18px}nav{display:flex;gap:18px;border-bottom:1px solid #3a2f17}nav b{margin-right:auto;color:#e8c36a;letter-spacing:2px}
+h1{margin:14px 0}iframe{width:100%;aspect-ratio:16/9;border:1px solid #e8c36a;border-radius:8px;margin-bottom:16px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}.c{background:#100e0a;border:1px solid #3a2f17;border-radius:8px;overflow:hidden;cursor:pointer}.c:hover{border-color:#e8c36a}.c img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}.c p{padding:10px 12px}
+input,button{padding:11px;border-radius:6px;border:1px solid #3a2f17;background:#100e0a;color:inherit;font:inherit;margin:0 8px 8px 0}button{cursor:pointer;color:#e8c36a}
+</style></head><body>
+<nav><b>INTIZAMLI TRADING</b><a href="index.html">Bas bet</a><a href="kabinet.html">Kabinet</a></nav>
+<main><h1>Video kurslar</h1><div id="st">Júklenip atır…</div><div id="pl"></div><form id="ad" hidden><input id="ti" placeholder="Video atı" required><input id="ur" placeholder="YouTube siltemesi" required><input id="or" type="number" placeholder="Tártip nomeri" required><button>Qosıw</button></form><div class="g" id="ls"></div></main>
+<script type="module">
+import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
+const $=i=>document.getElementById(i), B="https://www.gstatic.com/firebasejs/10.12.2/";
+try{
+const {initializeApp}=await import(B+"firebase-app.js"), A=await import(B+"firebase-auth.js"), F=await import(B+"firebase-firestore.js");
+const app=initializeApp(firebaseConfig), auth=A.getAuth(app);
+let db;try{db=F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){db=F.getFirestore(app)}
+let admin=false;
+async function load(){
+  $("ls").textContent="";$("pl").textContent="";
+  try{
+    const s=await F.getDocs(F.collection(db,"videos"));
+    const v=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>a.order-b.order);
+    $("st").textContent=v.length?"":"Videolar tez arada qosıladı.";
+    v.forEach(x=>{const c=document.createElement("div");c.className="c";
+      const im=new Image();im.src=`https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg`;im.alt="";
+      const p=document.createElement("p");p.textContent=x.title;c.append(im,p);
+      c.onclick=()=>{const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${x.yt}?rel=0`;f.allow="fullscreen; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";$("pl").replaceChildren(f);scrollTo(0,0)};
+      if(admin){const d=document.createElement("button");d.textContent="Óshiriw";d.onclick=async e=>{e.stopPropagation();if(confirm("Video óshirilsin be?")){await F.deleteDoc(F.doc(db,"videos",x.id));load()}};c.append(d)}
+      $("ls").append(c)});
+  }catch(e){$("st").textContent=e.code==="permission-denied"?"Video kurslar ashılıwı ushın adminnen ruqsat alıń: @intizamli_trading_club":"Júklenbedi. Internetti tekserip, betti jańalań."}
+}
+A.onAuthStateChanged(auth,u=>{
+  if(!u){$("st").innerHTML='Videolardı kóriw ushın <a href="kabinet.html">kabinetke kiriń</a>.';$("ls").textContent="";$("pl").textContent="";$("ad").hidden=true;return}
+  admin=ADMIN_EMAILS.map(x=>x.toLowerCase()).includes((u.email||"").toLowerCase());$("ad").hidden=!admin;load()});
+$("ad").onsubmit=async e=>{e.preventDefault();
+  const m=$("ur").value.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);
+  if(!m){alert("YouTube siltemesi qáte.");return}
+  try{await F.addDoc(F.collection(db,"videos"),{title:$("ti").value,yt:m[1],order:+$("or").value});e.target.reset();load()}catch(x){alert("Saqlanbadı. Firestore rules jańalanǵanın tekseriń.")}};
+}catch(e){$("st").textContent="Júklenbedi. Internetti tekserip, betti jańalań."}
+</script></body></html>

@@ -1,26 +1,51 @@
-<!DOCTYPE html><html lang="kaa"><head><meta charset="utf-8"><title>Intizamli Trading — Kurs</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a090b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13"><link rel="icon" href="logo.jpg?v=12"></head>
-<body><div id="app"><p class="loading"><span class="spin"></span> Júklenbekte…</p></div>
+<!doctype html>
+<html lang="kaa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Intizamli Trading</title>
+<meta name="claude:search" content="Intizamli Trading saytı: qara hám altın dizayn, bazar sessiyaları, grafik terminalı, jańalıqlar, ekonomikalıq kalendar hám Buy yamasa Sell oyını.">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--g:#e8c36a;--ln:#3a2f17}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:#070605;color:#f5efe0;font:16px/1.6 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}section,nav,header>div,footer{padding-inline:max(18px,calc((100% - 1140px)/2))}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--ln)}nav b{margin-right:auto;letter-spacing:3px;color:var(--g)}
+.btn{display:inline-block;padding:13px 26px;border:1px solid var(--g);border-radius:4px;font-weight:700;color:var(--g);background:none;cursor:pointer;font-size:15px}
+.gold{background:linear-gradient(100deg,#b88a2c,#ffe6a3,#b88a2c);background-size:220% 100%;color:#171104;border:0;animation:sh 4s linear infinite}@keyframes sh{to{background-position:-220% 0}}
+header{position:relative;overflow:hidden;border-bottom:1px solid var(--ln)}canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.45}header>div{position:relative;padding-block:100px}
+h1{font-size:clamp(40px,8vw,92px);line-height:1;letter-spacing:-.035em;max-width:12ch;margin-bottom:22px}h1 span{color:var(--g)}h2{font-size:clamp(26px,4vw,38px);margin-bottom:22px}
+header p{max-width:46ch;margin-bottom:28px;color:#cfc5ab}section{padding-block:56px}
+.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.c{background:#100e0a;border:1px solid var(--ln);border-radius:6px;padding:20px}
+.on{border-color:var(--g);box-shadow:0 0 30px #e8c36a33}.on em{color:#43d98c}em{font-style:normal;color:#8d846c}.t{font-size:30px;font-weight:800;color:var(--g);font-variant-numeric:tabular-nums}
+.w{min-height:460px;border:1px solid var(--ln);border-radius:6px;background:#100e0a;position:relative;overflow:hidden}.w>p{padding:24px;color:#8d846c}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))}
+svg{width:100%;max-height:260px}footer{padding-block:40px;border-top:1px solid var(--ln);color:#8d846c}
+.r{opacity:.15;transform:translateY(26px);transition:.7s}.r.v{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<nav><b>INTIZAMLI TRADING</b><a href="video.html">Video kurslar</a><a href="kabinet.html">Kirisiw</a><a href="kabinet.html#reg">Dizimnen ótiw</a><a href="#bazar">Terminal</a><a href="#news">Jańalıqlar</a><a href="#oyin">Sınaq</a><a class="btn" href="https://t.me/intizamli_trading_club" target="_blank" rel="noopener">Qosılıw</a></nav>
+<div id="tape"></div>
+<header><canvas id="cv"></canvas><div><h1>Bazar kútpeydi. <span>Sen tayarsań ba?</span></h1><p>Grafikti oqıwdı, riskti sanawdı hám óz sezimińdi basqarıwdı úyren. Intizamlı treyderler qatarına qosıl.</p><a class="btn gold" href="https://t.me/intizamli_trading_club" target="_blank" rel="noopener">Komandaǵa qosılıw →</a></div></header>
+<section class="r"><h2>Bazar sessiyaları házir</h2><div class="g" id="ses"></div></section>
+<section id="bazar" class="r"><h2>Grafik terminalı</h2><div class="w" id="chart" style="height:560px"></div></section>
+<section id="news" class="r"><h2>Jańalıqlar hám ekonomikalıq kalendar</h2><div class="two"><div class="w" id="nw"></div><div class="w" id="cal"></div></div></section>
+<section id="oyin" class="r"><h2>Buy ma, Sell me?</h2><div class="c"><svg id="q" viewBox="0 0 400 200"></svg><button class="btn" data-a="1">Buy</button> <button class="btn" data-a="-1">Sell</button> <button class="btn" id="nx">Keyingi</button><p id="res" style="margin-top:12px">Sızıqtıń buzılıwına hám retestke qara.</p></div></section>
+<section class="r"><h2>Bizde seni ne kútip tur?</h2><div class="g"><div class="c"><h3>Janlı analiz</h3><p>Grafikti birgelikte oqıymız.</p></div><div class="c"><h3>Temir tártip</h3><p>Tastıyıq bolmasa, kirmeymiz.</p></div><div class="c"><h3>Risk qalqanı</h3><p>Aldın zıyandı sanaymız, keyin paydanı.</p></div><div class="c"><h3>Prop jolı</h3><p>Prop kompaniyalar menen islewge tayarlıq.</p></div></div></section>
+<section class="r" style="text-align:center"><h2>Birinshi qádemdi búgin qoy</h2><a class="btn gold" href="https://t.me/intizamli_trading_club" target="_blank" rel="noopener">@intizamli_trading_club</a></section>
+<footer><p>Trading joqarı qáwipli xızmet, aqshańdı joǵaltıwıń múmkin. Saytta dáramatqa kepillik berilmeydi.</p><p>BY KELJANOV NURMUXAMMEDDIN</p></footer>
 <script>
-// Qátelik kórsetiw: tek saytımızdıń óz qátelerin kórsetedi, jabıw túymesi bar, 15 sekundtan soń ózi jabıladı.
-(function(){var box=null,tm=0;
-function show(m){m=String(m||'');
-  if(/^Script error\.?$/i.test(m)||/ResizeObserver|extension|chrome-extension|moz-extension|safari-extension|webkit-masked-url|__gCrWeb|zaloJSV2|telegram/i.test(m))return;
-  if(!box){box=document.createElement('div');box.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#2a0f14;color:#ffc2c2;border:1px solid #ef6a6a;border-radius:14px;padding:12px 44px 12px 14px;font:14px/1.45 Manrope,system-ui;box-shadow:0 20px 50px -20px #000';document.body.appendChild(box)}
-  box.innerHTML='<b>Qátelik:</b> '+m.replace(/</g,'&lt;')+'<br><small style="color:#d9a3a3">Qaytalana berse, usı jazıwdı skrinshot qılıp jiberiń.</small><button aria-label="Jabıw" style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:9px;border:1px solid #6a2a33;background:none;color:#ffc2c2;cursor:pointer;font-size:16px;padding:0">✕</button>';
-  box.style.display='block';box.querySelector('button').onclick=function(){box.style.display='none'};
-  clearTimeout(tm);tm=setTimeout(function(){box.style.display='none'},15000)}
-window.showErr=show;
-addEventListener('error',function(e){var t=e.target;
-  if(t&&t.tagName){if(t.tagName==='SCRIPT'&&/app\.js|calc\.js|firebase/.test(t.src||''))show('Fayl júklenbedi: '+t.src+' (internetti tekseriń)');return}
-  var f=e.filename||'';if(f&&f.indexOf(location.origin)!==0&&f.indexOf('gstatic.com')<0)return;
-  show(e.message)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.code&&window.errText){show(window.errText(r));return}show(r&&(r.message||r))});
-if(location.protocol==='file:')show('Sayttı kompyuterden tikkeley ashpań. GitHub adresin ashıń: https://intizamlitrading-beep.github.io/KURS/');})();
-</script>
-<script src="calc.js?v=13"></script>
-<script type="module" src="app.js?v=13"></script></body></html>
+const C=[['Sidney','Australia/Sydney',7,16],['Tokio','Asia/Tokyo',9,18],['London','Europe/London',8,17],['Nyu-York','America/New_York',8,17]];
+function tick(){const d=new Date(),ny=new Date(d.toLocaleString('en-US',{timeZone:'America/New_York'})),wd=ny.getDay(),h=ny.getHours(),off=wd==6||(wd==5&&h>=17)||(wd==0&&h<17);
+ses.innerHTML=C.map(([n,z,a,b])=>{const t=d.toLocaleTimeString('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit'}),x=+t.slice(0,2),o=!off&&x>=a&&x<b;return `<div class="c ${o?'on':''}"><b>${n}</b><div class="t">${t}</div><em>${o?'● Ashıq':'○ Jabıq'}</em></div>`}).join('')}
+tick();setInterval(tick,1000);
+function widget(el,name,cfg,h){const s=document.createElement('script');s.src=`https://s3.tradingview.com/external-embedding/embed-widget-${name}.js`;s.async=true;s.textContent=JSON.stringify({colorTheme:'dark',locale:'ru',width:'100%',height:h,...cfg});
+s.onerror=()=>el.innerHTML='<p>Janlı maǵlıwmat bul kórip shıǵıw betinde ashılmaydı. Haqıyqıy saytta TradingView-den júklenedi.</p>';
+const b=document.createElement('div');b.className='tradingview-widget-container__widget';el.classList.add('tradingview-widget-container');el.append(b,s)}
+const sym=[['OANDA:XAUUSD','Altın'],['FX:EURUSD','EUR/USD'],['FX:GBPUSD','GBP/USD'],['BITSTAMP:BTCUSD','Bitcoin']];
+widget(tape,'ticker-tape',{symbols:sym.map(([p,t])=>({proName:p,title:t}))},46);
+widget(chart,'advanced-chart',{symbol:'OANDA:XAUUSD',interval:'15',theme:'dark',allow_symbol_change:true,timezone:'Asia/Tashkent'},560);
+widget(nw,'timeline',{feedMode:'all_symbols',displayMode:'regular'},460);
+widget(cal,'events',{importanceFilter:'0,1'},460);
+let ans;function game(){ans=Math.random()<.5?1:-1;const p=[40,62,55,85,78,96,90,125,101,112];
+q.innerHTML='<path d="M0 '+(ans>0?100:100)+'H400" stroke="#e8c36a" stroke-dasharray="6"/>'+p.slice(1).map((v,i)=>{const o=ans>0?200-p[i]:p[i],c=ans>0?200-v:v,k=c<o?'#43d98c':'#ef5b62';return `<path d="M${30+i*40} ${Math.min(o,c)-9}V${Math.max(o,c)+9}" stroke="${k}"/><rect x="${20+i*40}" y="${Math.min(o,c)}" width="20" height="${Math.abs(c-o)}" fill="${k}"/>`}).join('');res.textContent='Sızıqtıń buzılıwına hám retestke qara.'}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>res.textContent=+b.dataset.a==ans?'✅ Durıs: proboy, retest, keyin háreket dawamı.':'❌ Qáte. Baha dárejeniń qaysı tárepinde turǵanına qara.');nx.onclick=game;game();
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('v')),{threshold:.05});document.querySelectorAll('.r').forEach(x=>io.observe(x));
+const g=cv.getContext('2d');let k=0;function draw(){const W=cv.width=cv.offsetWidth,H=cv.height=cv.offsetHeight;let y=H*.75;for(let i=0;i*22<W+44;i++){const j=i+Math.floor(k/22),m=Math.sin(j*.7)*30+Math.sin(j*.23)*55,n=H*.55-m,x=i*22-k%22;g.fillStyle=g.strokeStyle=n<y?'#e8c36a':'#6b5426';g.fillRect(x,Math.min(y,n),11,Math.abs(y-n)+2);g.fillRect(x+5,Math.min(y,n)-14,1,Math.abs(y-n)+28);y=n}k+=.6;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(draw)}draw();
+</script></body></html>

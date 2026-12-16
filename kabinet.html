@@ -1,26 +1,69 @@
-<!DOCTYPE html><html lang="kaa"><head><meta charset="utf-8"><title>Intizamli Trading — Kurs</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a090b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,700;1,800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13"><link rel="icon" href="logo.jpg?v=12"></head>
-<body><div id="app"><p class="loading"><span class="spin"></span> Júklenbekte…</p></div>
-<script>
-// Qátelik kórsetiw: tek saytımızdıń óz qátelerin kórsetedi, jabıw túymesi bar, 15 sekundtan soń ózi jabıladı.
-(function(){var box=null,tm=0;
-function show(m){m=String(m||'');
-  if(/^Script error\.?$/i.test(m)||/ResizeObserver|extension|chrome-extension|moz-extension|safari-extension|webkit-masked-url|__gCrWeb|zaloJSV2|telegram/i.test(m))return;
-  if(!box){box=document.createElement('div');box.style.cssText='position:fixed;left:12px;right:12px;bottom:12px;z-index:9999;background:#2a0f14;color:#ffc2c2;border:1px solid #ef6a6a;border-radius:14px;padding:12px 44px 12px 14px;font:14px/1.45 Manrope,system-ui;box-shadow:0 20px 50px -20px #000';document.body.appendChild(box)}
-  box.innerHTML='<b>Qátelik:</b> '+m.replace(/</g,'&lt;')+'<br><small style="color:#d9a3a3">Qaytalana berse, usı jazıwdı skrinshot qılıp jiberiń.</small><button aria-label="Jabıw" style="position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:9px;border:1px solid #6a2a33;background:none;color:#ffc2c2;cursor:pointer;font-size:16px;padding:0">✕</button>';
-  box.style.display='block';box.querySelector('button').onclick=function(){box.style.display='none'};
-  clearTimeout(tm);tm=setTimeout(function(){box.style.display='none'},15000)}
-window.showErr=show;
-addEventListener('error',function(e){var t=e.target;
-  if(t&&t.tagName){if(t.tagName==='SCRIPT'&&/app\.js|calc\.js|firebase/.test(t.src||''))show('Fayl júklenbedi: '+t.src+' (internetti tekseriń)');return}
-  var f=e.filename||'';if(f&&f.indexOf(location.origin)!==0&&f.indexOf('gstatic.com')<0)return;
-  show(e.message)},true);
-addEventListener('unhandledrejection',function(e){var r=e.reason;if(r&&r.code&&window.errText){show(window.errText(r));return}show(r&&(r.message||r))});
-if(location.protocol==='file:')show('Sayttı kompyuterden tikkeley ashpań. GitHub adresin ashıń: https://intizamlitrading-beep.github.io/KURS/');})();
-</script>
-<script src="calc.js?v=13"></script>
-<script type="module" src="app.js?v=13"></script><div style="position:fixed;left:12px;bottom:12px;z-index:50;display:flex;gap:8px"><a href="index.html" style="color:#171104;background:#e8c36a;padding:8px 14px;border-radius:6px;text-decoration:none">← Bas bet</a><a href="video.html" style="color:#171104;background:#e8c36a;padding:8px 14px;border-radius:6px;text-decoration:none">▶ Video kurslar</a></div></body></html>
+<!doctype html><html lang="kaa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kabinet — Intizamli Trading</title><link rel="icon" href="logo.jpg">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#070605;color:#f5efe0;font:16px/1.6 system-ui,sans-serif}a{color:#e8c36a;text-decoration:none}[hidden]{display:none!important}
+nav,main{max-width:1100px;margin:auto;padding:16px 18px}nav{display:flex;gap:16px;flex-wrap:wrap;align-items:center;border-bottom:1px solid #3a2f17}nav b{margin-right:auto;color:#e8c36a;letter-spacing:2px}
+h1,h2{margin:16px 0 10px}input,select,button{padding:11px 14px;border-radius:6px;border:1px solid #3a2f17;background:#100e0a;color:inherit;font:inherit;margin:0 6px 8px 0}button{cursor:pointer;color:#e8c36a}.gold{background:#e8c36a;color:#171104;font-weight:700}
+.auth{max-width:380px;margin:30px auto}.auth input,.auth button{width:100%}
+iframe{width:100%;aspect-ratio:16/9;border:1px solid #e8c36a;border-radius:8px}.g{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.c{background:#100e0a;border:1px solid #3a2f17;border-radius:8px;overflow:hidden}.c img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;cursor:pointer}.c div{padding:10px 12px}
+.u{display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-top:1px solid #3a2f17;padding:10px 0}.u span{margin-right:auto}progress{width:100%;accent-color:#e8c36a}
+</style></head><body>
+<nav><b>INTIZAMLI TRADING</b><a href="index.html">Bas bet</a><button id="out" hidden>Shıǵıw</button></nav>
+<main>
+<p id="st">Júklenip atır…</p>
+<form id="auth" class="auth" hidden><h1 id="at">Kirisiw</h1><input id="nm" placeholder="Atı-familiyańız" hidden><input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Parol (keminde 6 belgi)" minlength="6" required><label><input type="checkbox" id="eye" style="width:auto"> Paroldi kórsetiw</label><button class="gold" id="go">Kiriw</button><button type="button" id="sw">Dizimnen ótiw</button><button type="button" id="rs">Paroldi umıttım</button></form>
+<section id="wait" hidden><h1>Ruqsat kútilip atır</h1><p>Siz dizimnen óttińiz. Video sabaqlar ashılıwı ushın adminge jazıń.</p><p><a href="https://t.me/intizamli_trading_club" target="_blank" rel="noopener">@intizamli_trading_club</a></p></section>
+<section id="course" hidden><h1>Video sabaqlıqlar</h1><progress id="pr" max="100" value="0"></progress><p id="pt"></p><div id="pl"></div><div id="ls"></div></section>
+<section id="adm" hidden><h2>Video qosıw</h2><form id="vf"><input id="vt" placeholder="Video atı" required><input id="vu" placeholder="YouTube siltemesi" required><select id="vl"><option value="1">Noldan baslaw</option><option value="2">Orta dáreje</option><option value="3">Pro dáreje</option></select><input id="vo" type="number" placeholder="Tártip nomeri" required><button class="gold">Qosıw</button></form><h2>Oqıwshılar</h2><div id="us"></div></section>
+<p style="margin-top:40px;opacity:.6">BY KELJANOV NURMUXAMMEDDIN</p></main>
+<script type="module">
+import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
+const $=i=>document.getElementById(i), B="https://www.gstatic.com/firebasejs/10.12.2/";
+const el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
+const say=t=>$("st").textContent=t;
+try{
+const {initializeApp}=await import(B+"firebase-app.js"),A=await import(B+"firebase-auth.js"),F=await import(B+"firebase-firestore.js");
+const app=initializeApp(firebaseConfig),auth=A.getAuth(app);
+let db;try{db=F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){db=F.getFirestore(app)}
+let me,prof,admin,reg=location.hash=="#reg",pending="";
+const ref=()=>F.doc(db,"users",me.uid);
+const mode=()=>{$("at").textContent=reg?"Dizimnen ótiw":"Kirisiw";$("nm").hidden=!reg;$("nm").required=reg;$("go").textContent=reg?"Dizimnen ótiw":"Kiriw";$("sw").textContent=reg?"Akkauntım bar":"Dizimnen ótiw"};
+mode();$("sw").onclick=()=>{reg=!reg;say("");mode()};
+$("eye").onchange=e=>$("pw").type=e.target.checked?"text":"password";
+$("auth").onsubmit=async e=>{e.preventDefault();say("Kútiń…");try{
+  if(reg){pending=$("nm").value.trim();await A.createUserWithEmailAndPassword(auth,$("em").value,$("pw").value)}
+  else await A.signInWithEmailAndPassword(auth,$("em").value,$("pw").value)}
+  catch(x){say(x.code=="auth/email-already-in-use"?"Bul email dizimnen ótken.":x.code=="auth/network-request-failed"?"Internetti tekseriń.":"Email yamasa parol qáte.")}};
+$("rs").onclick=async()=>{if(!$("em").value)return say("Aldın emailińizdi jazıń.");try{await A.sendPasswordResetEmail(auth,$("em").value);say("Bul email dizimde bolsa, xat jiberildi.")}catch(x){say("Xat jiberilmedi.")}};
+$("out").onclick=()=>A.signOut(auth);
+A.onAuthStateChanged(auth,async u=>{me=u;["auth","wait","course","adm"].forEach(i=>$(i).hidden=true);$("out").hidden=!u;$("pl").textContent="";$("ls").textContent="";$("us").textContent="";
+  if(!u){say("");$("auth").hidden=false;return}
+  try{admin=ADMIN_EMAILS.map(x=>x.toLowerCase()).includes(u.email.toLowerCase());
+    let s=await F.getDoc(ref());
+    if(!s.exists()){await F.setDoc(ref(),{name:pending||u.email,email:u.email,unlocked:[],createdAt:F.serverTimestamp()});s=await F.getDoc(ref())}
+    prof=s.data();say("");
+    if(!admin&&!(prof.accessUntil&&prof.accessUntil.toDate()>new Date())){$("wait").hidden=false;return}
+    $("course").hidden=false;await videos();if(admin){$("adm").hidden=false;await users()}
+  }catch(x){say("Júklenbedi. Betti jańalap kóriń.")}});
+async function videos(){
+  const v=(await F.getDocs(F.collection(db,"videos"))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.level||1)-(b.level||1)||a.order-b.order);
+  const seen=prof.viewed||{},count=()=>{const n=v.filter(x=>seen["v_"+x.id]).length;$("pr").value=v.length?n/v.length*100:0;$("pt").textContent=v.length?`${n} / ${v.length} video kórildi`:"Videolar tez arada qosıladı."};
+  $("ls").textContent="";
+  ["Noldan baslaw","Orta dáreje","Pro dáreje"].forEach((name,i)=>{const list=v.filter(x=>(x.level||1)==i+1);if(!list.length)return;const g=el("div",null,"g");$("ls").append(el("h2",name),g);
+    list.forEach(x=>{const c=el("div",null,"c"),im=new Image(),d=el("div"),mark=el("button",seen["v_"+x.id]?"✓ Kórildi":"Kórdim dep belgilew");im.src=`https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg`;im.alt=x.title;
+      im.onclick=()=>{const f=el("iframe");f.src=`https://www.youtube-nocookie.com/embed/${x.yt}?rel=0`;f.allow="fullscreen; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";$("pl").replaceChildren(f);$("pl").scrollIntoView()};
+      mark.onclick=async()=>{try{await F.updateDoc(ref(),{["viewed.v_"+x.id]:true});seen["v_"+x.id]=true;mark.textContent="✓ Kórildi";count()}catch(e){say("Saqlanbadı.")}};
+      d.append(el("p",x.title),mark);
+      if(admin){const del=el("button","Óshiriw");del.onclick=async()=>{if(confirm("Video óshirilsin be?")){await F.deleteDoc(F.doc(db,"videos",x.id));videos()}};d.append(del)}
+      c.append(im,d);g.append(c)})});
+  count()}
+async function users(){
+  const s=await F.getDocs(F.collection(db,"users"));$("us").textContent="";
+  s.docs.forEach(d=>{const p=d.data(),end=p.accessUntil&&p.accessUntil.toDate(),row=el("div",null,"u");
+    const set=async t=>{try{await F.updateDoc(F.doc(db,"users",d.id),{accessUntil:F.Timestamp.fromDate(t)});users()}catch(e){alert("Saqlanbadı.")}};
+    const give=el("button","30 kún ruqsat"),stop=el("button","Toqtatıw");
+    give.onclick=()=>set(new Date(Date.now()+30*864e5));stop.onclick=()=>confirm("Ruqsat toqtatılsın ba?")&&set(new Date());
+    row.append(el("span",`${p.name||""} · ${p.email||""} · ${end&&end>new Date()?end.toLocaleDateString("ru-RU")+" deyin":"ruqsat joq"}`),give,stop);$("us").append(row)})}
+$("vf").onsubmit=async e=>{e.preventDefault();const m=$("vu").value.match(/(?:youtu\.be\/|v=|shorts\/|embed\/|live\/)([\w-]{11})/);if(!m)return alert("YouTube siltemesi qáte.");
+  try{await F.addDoc(F.collection(db,"videos"),{title:$("vt").value,yt:m[1],level:+$("vl").value,order:+$("vo").value});e.target.reset();videos()}catch(x){alert("Saqlanbadı. Firestore rules jańalanǵanın tekseriń.")}};
+}catch(e){say("Júklenbedi. Internetti tekserip, betti jańalań.")}
+</script></body></html>

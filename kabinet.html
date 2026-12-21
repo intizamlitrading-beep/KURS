@@ -12,8 +12,8 @@ iframe{width:100%;aspect-ratio:16/9;border:1px solid #e8c36a;border-radius:8px}.
 <p id="st">Júklenip atır…</p>
 <form id="auth" class="auth" hidden><h1 id="at">Kirisiw</h1><input id="nm" placeholder="Atı-familiyańız" hidden><input id="em" type="email" placeholder="Email" required><input id="pw" type="password" placeholder="Parol (keminde 6 belgi)" minlength="6" required><label><input type="checkbox" id="eye" style="width:auto"> Paroldi kórsetiw</label><button class="gold" id="go">Kiriw</button><button type="button" id="sw">Dizimnen ótiw</button><button type="button" id="rs">Paroldi umıttım</button></form>
 <section id="wait" hidden><h1>Ruqsat kútilip atır</h1><p>Siz dizimnen óttińiz. Video sabaqlar ashılıwı ushın adminge jazıń.</p><p><a href="https://t.me/intizamli_trading_club" target="_blank" rel="noopener">@intizamli_trading_club</a></p></section>
-<section id="course" hidden><h1>Video sabaqlıqlar</h1><progress id="pr" max="100" value="0"></progress><p id="pt"></p><div id="pl"></div><div id="ls"></div></section>
-<section id="adm" hidden><h2>Video qosıw</h2><form id="vf"><input id="vt" placeholder="Video atı" required><input id="vu" placeholder="YouTube siltemesi" required><select id="vl"><option value="1">Noldan baslaw</option><option value="2">Orta dáreje</option><option value="3">Pro dáreje</option></select><input id="vo" type="number" placeholder="Tártip nomeri" required><button class="gold">Qosıw</button></form><h2>Oqıwshılar</h2><div id="us"></div></section>
+<section id="course" hidden><h1>Video sabaqlıqlar</h1><progress id="pr" max="100" value="0"></progress><p id="pt"></p><div id="tabs"></div><div id="pl"></div><div id="ls"></div></section>
+<section id="adm" hidden><h2>Video qosıw</h2><form id="vf"><input id="vt" placeholder="Video atı" required><input id="vu" placeholder="YouTube siltemesi" required><select id="vl"><option value="1">Kirisiw</option><option value="2">Tiykarǵı trading</option><option value="3">Strategiyalar</option><option value="4">Pro dáreje</option></select><input id="vo" type="number" placeholder="Tártip nomeri" required><button class="gold">Qosıw</button></form><h2>Klubqa arza qaldırǵanlar</h2><div id="ld"></div><h2>Oqıwshılar</h2><div id="us"></div></section>
 <p style="margin-top:40px;opacity:.6">BY KELJANOV NURMUXAMMEDDIN</p></main>
 <script type="module">
 import { firebaseConfig, ADMIN_EMAILS } from "./firebase-config.js";
@@ -24,7 +24,7 @@ try{
 const {initializeApp}=await import(B+"firebase-app.js"),A=await import(B+"firebase-auth.js"),F=await import(B+"firebase-firestore.js");
 const app=initializeApp(firebaseConfig),auth=A.getAuth(app);
 let db;try{db=F.initializeFirestore(app,{experimentalAutoDetectLongPolling:true})}catch(e){db=F.getFirestore(app)}
-let me,prof,admin,reg=location.hash=="#reg",pending="";
+let cur=0,me,prof,admin,reg=location.hash=="#reg",pending="";
 const ref=()=>F.doc(db,"users",me.uid);
 const mode=()=>{$("at").textContent=reg?"Dizimnen ótiw":"Kirisiw";$("nm").hidden=!reg;$("nm").required=reg;$("go").textContent=reg?"Dizimnen ótiw":"Kiriw";$("sw").textContent=reg?"Akkauntım bar":"Dizimnen ótiw"};
 mode();$("sw").onclick=()=>{reg=!reg;say("");mode()};
@@ -42,20 +42,25 @@ A.onAuthStateChanged(auth,async u=>{me=u;["auth","wait","course","adm"].forEach(
     if(!s.exists()){await F.setDoc(ref(),{name:pending||u.email,email:u.email,unlocked:[],createdAt:F.serverTimestamp()});s=await F.getDoc(ref())}
     prof=s.data();say("");
     if(!admin&&!(prof.accessUntil&&prof.accessUntil.toDate()>new Date())){$("wait").hidden=false;return}
-    $("course").hidden=false;await videos();if(admin){$("adm").hidden=false;await users()}
+    $("course").hidden=false;await videos();if(admin){$("adm").hidden=false;await users();leads().catch(()=>{})}
   }catch(x){say("Júklenbedi. Betti jańalap kóriń.")}});
 async function videos(){
   const v=(await F.getDocs(F.collection(db,"videos"))).docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.level||1)-(b.level||1)||a.order-b.order);
   const seen=prof.viewed||{},count=()=>{const n=v.filter(x=>seen["v_"+x.id]).length;$("pr").value=v.length?n/v.length*100:0;$("pt").textContent=v.length?`${n} / ${v.length} video kórildi`:"Videolar tez arada qosıladı."};
   $("ls").textContent="";
-  ["Noldan baslaw","Orta dáreje","Pro dáreje"].forEach((name,i)=>{const list=v.filter(x=>(x.level||1)==i+1);if(!list.length)return;const g=el("div",null,"g");$("ls").append(el("h2",name),g);
+  const names=["Kirisiw","Tiykarǵı trading","Strategiyalar","Pro dáreje"];$("tabs").textContent="";
+  names.forEach((name,i)=>{const t=el("button",`${i+1}. ${name} (${v.filter(x=>(x.level||1)==i+1).length})`,i==cur?"gold":"");t.onclick=()=>{cur=i;$("pl").textContent="";videos()};$("tabs").append(t)});
+  const list=v.filter(x=>(x.level||1)==cur+1),g=el("div",null,"g");$("ls").append(el("h2",names[cur]),g);
+  if(!list.length)g.append(el("p","Bul bólimge videolar tez arada qosıladı."));
     list.forEach(x=>{const c=el("div",null,"c"),im=new Image(),d=el("div"),mark=el("button",seen["v_"+x.id]?"✓ Kórildi":"Kórdim dep belgilew");im.src=`https://i.ytimg.com/vi/${x.yt}/hqdefault.jpg`;im.alt=x.title;
       im.onclick=()=>{const f=el("iframe");f.src=`https://www.youtube-nocookie.com/embed/${x.yt}?rel=0`;f.allow="fullscreen; encrypted-media; picture-in-picture";f.allowFullscreen=true;f.referrerPolicy="strict-origin-when-cross-origin";$("pl").replaceChildren(f);$("pl").scrollIntoView()};
       mark.onclick=async()=>{try{await F.updateDoc(ref(),{["viewed.v_"+x.id]:true});seen["v_"+x.id]=true;mark.textContent="✓ Kórildi";count()}catch(e){say("Saqlanbadı.")}};
       d.append(el("p",x.title),mark);
       if(admin){const del=el("button","Óshiriw");del.onclick=async()=>{if(confirm("Video óshirilsin be?")){await F.deleteDoc(F.doc(db,"videos",x.id));videos()}};d.append(del)}
-      c.append(im,d);g.append(c)})});
+      c.append(im,d);g.append(c)});
   count()}
+async function leads(){const s=await F.getDocs(F.collection(db,"leads"));$("ld").textContent="";
+  s.docs.map(d=>d.data()).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).forEach(p=>$("ld").append(el("div",`${p.name} · ${p.phone}${p.utm?" · "+p.utm:""}`,"u")));if(!s.size)$("ld").textContent="Elege arza joq."}
 async function users(){
   const s=await F.getDocs(F.collection(db,"users"));$("us").textContent="";
   s.docs.forEach(d=>{const p=d.data(),end=p.accessUntil&&p.accessUntil.toDate(),row=el("div",null,"u");

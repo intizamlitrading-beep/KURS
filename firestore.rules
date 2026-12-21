@@ -14,6 +14,10 @@ service cloud.firestore {
       allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLogin','viewed','name','quiz']));
     }
+    match /leads/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['name','phone','utm','createdAt']) && request.resource.data.name is string && request.resource.data.name.size() < 100 && request.resource.data.phone is string && request.resource.data.phone.size() < 40 && (!('utm' in request.resource.data) || request.resource.data.utm.size() < 200);
+      allow read, delete: if isAdmin();
+    }
     match /videos/{id} {
       allow read: if isAdmin() || (signedIn() && userDoc().accessUntil > request.time);
       allow write: if isAdmin();

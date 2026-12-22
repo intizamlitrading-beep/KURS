@@ -11,3 +11,9 @@ Updated in this version:
 The live TradingView widget requires an internet connection and may be subject to TradingView availability and embedding restrictions. The fallback is illustrative, not live market data.
 
 The page remains a front-end prototype. Authentication, applications, Firebase, student data and admin workflows are not connected. No GitHub deployment has been performed.
+
+Logo visibility fix (latest):
+- Rebuilt the logo PNG with a true circular alpha mask to eliminate the white square/background.
+- Increased desktop header/footer logo sizes and set contain/center sizing to prevent clipping.
+- Added a matching PNG favicon.
+- Kept the bottom TradingView chart removed.

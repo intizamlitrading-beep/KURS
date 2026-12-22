@@ -9,7 +9,7 @@ function inp(p,h,t){var i=el(t==='area'?'textarea':'input','',p);i.placeholder=h
 function btn(x,f,p,c){var b=el('button',x,p);b.onclick=f;if(c)b.className=c;return b}
 function frame(src,c,p){var f=el('iframe','',p);f.src=src;f.className=c;f.allowFullscreen=true}
 function ok(r){if(r.error){alert(r.error.message);return false}return true}
-function auth(reg){m.textContent='';el('h2',reg?'Dizimnen ótiw':'Kiriw');var n,p;if(reg){n=inp(m,'Atı-familiyańız');p=inp(m,'Telefon','tel')}var e=inp(m,'Email','email'),w=inp(m,'Parol (keminde 6 belgi)','password'),s=el('p');
+function auth(reg){m.textContent='';el('h2',reg?'Dizimnen ótiw':'Kiriw');var n,p;if(reg){n=inp(m,'Atı-familiyańız');p=inp(m,'Telefon','tel')}var e=inp(m,'Email','email'),w=inp(m,'Parol (keminde 6 belgi)','password'),s=el('p');var y=document.createElement('button');y.textContent='👁';y.title='Paroldi kórsetiw';y.style.cssText='float:right';y.onclick=function(){var o=w.type==='password';w.type=o?'text':'password';y.textContent=o?'🙈':'👁'};w.style.width='calc(100% - 58px)';w.after(y);
 btn(reg?'Dizimnen ótiw':'Kiriw',async function(){var r=reg?await db.auth.signUp({email:e.value,password:w.value,options:{data:{name:n.value,phone:p.value},emailRedirectTo:location.href}}):await db.auth.signInWithPassword({email:e.value,password:w.value});if(r.error)s.textContent=r.error.message;else if(r.data.session)start();else s.textContent='Emailińizge kelgen siltemeni basıp tastıyıqlań.'},m,'cta');
 btn(reg?'Akkauntım bar — kiriw':'Akkaunt joq — dizimnen ótiw',function(){auth(!reg)});el('p');el('a','← Bas bet').href='index.html'}
 async function start(){var u=(await db.auth.getUser()).data.user;if(!u)return auth(false);var r=await db.from('profiles').select('*').eq('id',u.id).single();if(!ok(r))return;me=r.data;
@@ -18,7 +18,7 @@ show('Sabaqlar')}
 async function out(){await db.auth.signOut();auth(false)}
 var cur;async function show(t){cur=t;m.textContent='';el('h3',me.name||me.email);var nav=el('nav'),a=me.role==='admin';
 ['Sabaqlar','Janalıqlar','Grafik','Kalkulyator','Risk-menedjment','Challenge'].concat(a?['Oqıwshılar','Arizalar']:[]).forEach(function(x){btn(x==='Janalıqlar'?'Bazar jańalıqları':x,function(){show(x)},nav,x===t?'on':'')});btn('Shıǵıw',out,nav);var box=el('div');
-var tools={Grafik:'https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&theme=dark',Kalkulyator:'calc/index.html','Risk-menedjment':'risk.html',Challenge:'challenge.html'};
+var tools={Grafik:'https://s.tradingview.com/widgetembed/?symbol=OANDA%3AXAUUSD&interval=15&theme=dark',Kalkulyator:'calc.html','Risk-menedjment':'risk.html',Challenge:'challenge.html'};
 if(tools[t])return frame(tools[t],'tool',box);
 if(t==='Sabaqlar'||t==='Janalıqlar'){var L=t==='Sabaqlar',tb=L?'lessons':'news';
 if(a){var f=el('div','',box);f.className='c';el('b',L?'Jańa video sabaq':'Jańa xabar',f);var mod=L&&inp(f,'Basqısh (1–4)','number'),ti=inp(f,'Teması'),vi=L&&inp(f,'YouTube siltemesi (Unlisted)'),tx=inp(f,'Túsindirme','area');
@@ -28,4 +28,4 @@ r.data.forEach(function(x){var c=el('div','',box);c.className='c';el('b',(L?x.mo
 var P=t==='Oqıwshılar',r2=await db.from(P?'profiles':'leads').select('*').order(P?'approved':'created_at',{ascending:P});if(cur!==t||!ok(r2))return;
 r2.data.forEach(function(x){var c=el('div','',box);c.className='c';el('b',x.name||'—',c);el('div',(x.phone||'')+' · '+(P?x.email:x.score+'/10'),c);if(P&&x.role!=='admin')btn(x.approved?'Ruqsattı alıw':'Ruqsat beriw',async function(){if(ok(await db.from('profiles').update({approved:!x.approved}).eq('id',x.id)))show(t)},c,x.approved?'':'cta')})}
 if(!CFG.url||!window.supabase)m.textContent='Kabinet ele sazlanbaǵan: config.js faylına Supabase maǵlıwmatların qoyıń.';else{db=supabase.createClient(CFG.url,CFG.key);start()}
-</script></body></html>
+</script><script src="lang.js"></script><script src="https://telegram.org/js/telegram-web-app.js"></script><script src="nav.js"></script></body></html>

@@ -1,2 +1,1 @@
-// Supabase → Project Settings → API degen jerden kóshirip qoyıń
-window.CFG={url:'',key:''}; // key = anon (public) gilt. service_role giltin QOYMAŃ!
+window.CFG={url:'https://kyshrekvfmpkpnyfryrj.supabase.co',key:'sb_publishable_dBkidnhshJQ9FYhSCbzpmQ_nuxpI5jn'};

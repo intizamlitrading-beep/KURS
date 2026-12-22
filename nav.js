@@ -4,11 +4,11 @@ if(tg){T.ready();T.expand()}
 var native=tg&&T.isVersionAtLeast('6.1');
 var page=location.pathname.split('/').pop()||'index.html';
 function overlay(){var o=document.getElementById('ov');return o&&!o.hidden}
-function inTab(){return page==='kabinet.html'&&typeof cur!=='undefined'&&cur&&cur!=='Sabaqlar'}
+function inTab(){return page==='kabinet.html'&&typeof cur!=='undefined'&&cur&&cur!=='Meniń kurslarım'}
 function need(){return page!=='index.html'&&page!=='KURS'||scrollY>300}
 function back(){
  if(overlay())close_();
- else if(inTab())show('Sabaqlar');
+ else if(inTab())show('Meniń kurslarım');
  else if(page==='index.html'||page==='KURS'){history.replaceState(null,'',location.pathname+location.search);scrollTo({top:0,behavior:'smooth'})}
  else location.href='index.html';
 }

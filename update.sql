@@ -1,0 +1,12 @@
+alter table lessons add column if not exists free boolean not null default false;
+drop policy if exists l1 on lessons;
+create policy l1 on lessons for select using(auth.uid() is not null and (free or is_member()));
+drop policy if exists n1 on news;
+create policy n1 on news for select using(auth.uid() is not null);
+create table if not exists texts(k text primary key,qq text,uz text,ru text);
+alter table texts enable row level security;
+drop policy if exists t1 on texts; drop policy if exists t2 on texts;
+create policy t1 on texts for select using(true);
+create policy t2 on texts for all using(is_admin()) with check(is_admin());
+update profiles set role='admin',approved=true where email='intizamlitrading@gmail.com';
+select email,role,approved from profiles;

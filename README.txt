@@ -1,20 +1,13 @@
-INTIZAMLI TRADING — FundedNext-inspired redesign / Stage 01
+INTIZAMLI TRADING — FundedNext-inspired redesign / Stage 01 update
 
-This package contains a new standalone homepage concept. It is a fresh visual implementation, not a copy of FundedNext assets or code.
+This is a responsive homepage prototype.
 
-Files:
-- index.html: responsive homepage, CSS animation, SVG market illustration, scroll reveal, count-up metrics, mobile navigation, FAQ accordion, scroll progress and back-to-top interaction.
+Updated in this version:
+- Hero chart visual replaced by a TradingView Advanced Chart embed (OANDA:XAUUSD, 15-minute default, symbol switching enabled).
+- A TradingView-style fallback terminal is included for previews or when the external widget is blocked/offline.
+- The supplied INTIZAMLI TRADING logo is now used in the navigation, footer, favicon, and the central illustration in the “Oqıw usılı” section.
+- Logo asset is circularly masked to remove the white square corners.
 
-Design direction:
-- Premium dark navy / black with restrained gold accents.
-- FundedNext-inspired information hierarchy: announcement strip, sticky navigation, hero with animated data visual, metric strip, feature cards, structured programme, process, instructor, FAQ, CTA and footer.
-- Content adapted to INTIZAMLI TRADING education club; no prop-firm challenge or unsupported payout claims.
-- Qaraqalpaq Latin interface.
+The live TradingView widget requires an internet connection and may be subject to TradingView availability and embedding restrictions. The fallback is illustrative, not live market data.
 
-Important integration notes:
-- This is a visual and front-end prototype only. It does not submit applications, authenticate users, or write to Firebase.
-- The previous site's firebase-config.js was not present in the working project, so the existing application/login integration must be repaired and tested before public launch.
-- Existing student cabinet and course data are not replaced by this homepage preview.
-- No GitHub upload or deployment has been performed.
-
-To preview locally, open index.html in a modern browser.
+The page remains a front-end prototype. Authentication, applications, Firebase, student data and admin workflows are not connected. No GitHub deployment has been performed.
